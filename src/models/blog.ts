@@ -12,6 +12,16 @@ export interface BlogPost {
 // Keep public/sitemap.xml in sync when adding a post.
 export const blogPosts: BlogPost[] = [
     {
+        slug: 'solar-batteries-both-parties',
+        title: 'Solar and Batteries Give Voters What Both Parties Promise',
+        description:
+            'Voters in both parties want lower power bills and energy independence. Jacob Bechtold on why solar and batteries deliver both, and what Congress should do next.',
+        date: '2026-12-03',
+        dateLabel: 'December 2026',
+        image: '/blog/solar-both-parties/lakeville-home-solar-drone.jpg',
+        imageAlt: 'Aerial view of a Lakeville, Minnesota home with black solar panels on its roof',
+    },
+    {
         slug: 'nghia-trinh-north-minneapolis-mechanic',
         title: "Nghia's Auto Service: The Story Behind Camden's Most Loved Mechanic",
         description:

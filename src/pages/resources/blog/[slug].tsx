@@ -5,6 +5,9 @@ import NewsletterBand from '@/components/newsletter-band'
 import { blogPosts, type BlogPost } from '@/models/blog'
 
 const articleComponents = {
+    'solar-batteries-both-parties': dynamic(
+        () => import('@/components/blog/posts/solar-batteries-both-parties')
+    ),
     'nghia-trinh-north-minneapolis-mechanic': dynamic(
         () => import('@/components/blog/posts/nghia-trinh-profile')
     ),
@@ -32,17 +35,22 @@ export const getStaticProps: GetStaticProps<{ post: BlogPost }> = async ({
     return { props: { post } }
 }
 
+// Posts that place the newsletter signup inside the article (above References)
+const postsWithInlineNewsletter = new Set(['solar-batteries-both-parties'])
+
 export default function BlogArticle({ post }: { post: BlogPost }) {
     const Article =
         articleComponents[post.slug as keyof typeof articleComponents]
     return (
         <>
             <Article />
-            <section className="pb-10 md:pb-14">
-                <Container>
-                    <NewsletterBand />
-                </Container>
-            </section>
+            {!postsWithInlineNewsletter.has(post.slug) && (
+                <section className="pb-10 md:pb-14">
+                    <Container>
+                        <NewsletterBand />
+                    </Container>
+                </section>
+            )}
         </>
     )
 }
