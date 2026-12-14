@@ -7,13 +7,14 @@ import Link from 'next/link'
 const post = blogPosts.find((p) => p.slug === 'loon-award-2026-nghia-trinh')!
 const siteUrl = 'https://greatlakesolar.com'
 const url = `${siteUrl}/resources/blog/${post.slug}`
+const shareImage = `${siteUrl}${post.thumbnail ?? post.image}`
 
 const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.description,
-    image: `${siteUrl}${post.image}`,
+    image: [shareImage, `${siteUrl}${post.image}`],
     datePublished: post.date,
     dateModified: post.date,
     author: { '@type': 'Person', name: 'Jacob Bechtold' },
@@ -74,15 +75,12 @@ export default function LoonAward2026Post() {
                 <meta property="og:url" key="og:url" content={url} />
                 <meta property="og:title" key="og:title" content={post.title} />
                 <meta property="og:description" key="og:description" content={post.description} />
-                <meta property="og:image" key="og:image" content={`${siteUrl}${post.image}`} />
-                <meta property="og:image:width" key="og:image:width" content="1920" />
-                <meta property="og:image:height" key="og:image:height" content="640" />
+                <meta property="og:image" key="og:image" content={shareImage} />
+                <meta property="og:image:width" key="og:image:width" content="1600" />
+                <meta property="og:image:height" key="og:image:height" content="900" />
                 <meta name="twitter:title" content={post.title} />
                 <meta name="twitter:description" content={post.description} />
-                <meta
-                    name="twitter:image"
-                    content={`${siteUrl}${post.image}`}
-                />
+                <meta name="twitter:image" content={shareImage} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -96,14 +94,15 @@ export default function LoonAward2026Post() {
                         <Image
                             src={post.image}
                             alt={post.imageAlt}
-                            width={1920}
-                            height={640}
+                            width={1200}
+                            height={1798}
                             priority
-                            sizes="(min-width: 896px) 896px, 100vw"
-                            className="h-auto w-full rounded-xl"
+                            sizes="(min-width: 768px) 440px, 100vw"
+                            className="mx-auto h-auto max-h-[60vh] w-auto max-w-full rounded-xl"
                         />
-                        <figcaption className="mt-2 text-sm opacity-70">
-                            The new solar array on Nghia&apos;s Auto Service.
+                        <figcaption className="mt-2 text-center text-sm opacity-70">
+                            Jacob, Nghia and Council Member Vetaw with the first
+                            Loon Award.
                         </figcaption>
                     </figure>
                 </Container>
@@ -191,11 +190,11 @@ export default function LoonAward2026Post() {
                             </p>
 
                             <Photo
-                                src="/blog/loon-award/nghia-loon-award-plaque-trio.jpg"
-                                alt="Jacob Bechtold, Nghia Trinh holding the first Loon Award plaque, and Council Member LaTrisha Vetaw in front of the Great Lakes Solar banner"
+                                src="/blog/loon-award/nghias-auto-drone-header.jpg"
+                                alt="Aerial view of Nghia's Auto Service in North Minneapolis with the new solar array on the roof"
                                 width={1920}
-                                height={1440}
-                                caption="Jacob, Nghia and Council Member Vetaw with the first Loon Award."
+                                height={640}
+                                caption="The new solar array on Nghia's Auto Service."
                             />
 
                             <h2>Presenting the Award</h2>
