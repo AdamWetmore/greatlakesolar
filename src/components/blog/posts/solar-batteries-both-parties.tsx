@@ -1,3 +1,7 @@
+import ExternalLink from '@/components/blog/blog-external-link'
+import Photo from '@/components/blog/blog-photo'
+import PullQuote from '@/components/blog/blog-pull-quote'
+import { linkStyle } from '@/components/blog/blog-styles'
 import { Container } from '@/components/layout/container'
 import {
     Card,
@@ -12,7 +16,6 @@ import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link'
 import NewsletterBand from '@/components/newsletter-band'
-import type { ReactNode } from 'react'
 
 const post = blogPosts.find((p) => p.slug === 'solar-batteries-both-parties')!
 const siteUrl = 'https://greatlakesolar.com'
@@ -38,65 +41,6 @@ const articleSchema = {
         logo: { '@type': 'ImageObject', url: `${siteUrl}/PrimaryLogo.svg` },
     },
     mainEntityOfPage: url,
-}
-
-const linkStyle =
-    'underline decoration-blue-500 decoration-2 underline-offset-4 hover:opacity-80'
-
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkStyle}
-        >
-            {children}
-        </a>
-    )
-}
-
-function Photo({
-    src,
-    alt,
-    width,
-    height,
-    caption,
-}: {
-    src: string
-    alt: string
-    width: number
-    height: number
-    caption?: ReactNode
-}) {
-    return (
-        <figure className="pt-1">
-            <Image
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="h-auto w-full rounded-xl"
-            />
-            {caption && (
-                <figcaption className="mt-2 text-sm opacity-70">
-                    {caption}
-                </figcaption>
-            )}
-        </figure>
-    )
-}
-
-// Big colored line for the few sentences we want to stand out.
-function PullQuote({ children }: { children: ReactNode }) {
-    return (
-        <figure className="my-4 border-y-2 border-blue-500 py-6">
-            <blockquote className="text-center font-sans text-2xl font-semibold leading-snug text-foreground md:text-3xl">
-                {children}
-            </blockquote>
-        </figure>
-    )
 }
 
 // Chart 1: 2026 polls. Grey = all Americans, navy = Republicans.

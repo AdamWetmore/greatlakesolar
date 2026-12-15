@@ -1,3 +1,5 @@
+import Photo from '@/components/blog/blog-photo'
+import { linkStyle } from '@/components/blog/blog-styles'
 import { Container } from '@/components/layout/container'
 import { blogPosts } from '@/models/blog'
 import Head from 'next/head'
@@ -24,43 +26,6 @@ const articleSchema = {
         logo: { '@type': 'ImageObject', url: `${siteUrl}/PrimaryLogo.svg` },
     },
     mainEntityOfPage: url,
-}
-
-const linkStyle =
-    'underline decoration-blue-500 decoration-2 underline-offset-4 hover:opacity-80'
-
-function Photo({
-    src,
-    alt,
-    width,
-    height,
-    caption,
-    className = '',
-}: {
-    src: string
-    alt: string
-    width: number
-    height: number
-    caption?: string
-    className?: string
-}) {
-    return (
-        <figure className={`pt-1 ${className}`}>
-            <Image
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="h-auto w-full rounded-xl"
-            />
-            {caption && (
-                <figcaption className="mt-2 text-sm opacity-70">
-                    {caption}
-                </figcaption>
-            )}
-        </figure>
-    )
 }
 
 export default function LoonAward2026Post() {

@@ -1,9 +1,11 @@
+import Photo from '@/components/blog/blog-photo'
+import PullQuote from '@/components/blog/blog-pull-quote'
+import { linkStyle } from '@/components/blog/blog-styles'
 import { Container } from '@/components/layout/container'
 import { blogPosts } from '@/models/blog'
 import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 
 const post = blogPosts.find(
     (p) => p.slug === 'nghia-trinh-north-minneapolis-mechanic'
@@ -26,57 +28,6 @@ const articleSchema = {
         logo: { '@type': 'ImageObject', url: `${siteUrl}/PrimaryLogo.svg` },
     },
     mainEntityOfPage: url,
-}
-
-const linkStyle =
-    'underline decoration-blue-500 decoration-2 underline-offset-4 hover:opacity-80'
-
-function Photo({
-    src,
-    alt,
-    width,
-    height,
-    caption,
-    className = '',
-}: {
-    src: string
-    alt: string
-    width: number
-    height: number
-    caption?: string
-    className?: string
-}) {
-    return (
-        <figure className={`pt-1 ${className}`}>
-            <Image
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="h-auto w-full rounded-xl"
-            />
-            {caption && (
-                <figcaption className="mt-2 text-sm opacity-70">
-                    {caption}
-                </figcaption>
-            )}
-        </figure>
-    )
-}
-
-// Big pull quote for the few lines we want to stand out.
-function PullQuote({ children }: { children: ReactNode }) {
-    return (
-        <figure className="my-4 border-y-2 border-blue-500 py-6">
-            <blockquote className="!border-l-0 !pl-0 text-center font-sans text-2xl font-semibold !not-italic leading-snug md:text-3xl">
-                {children}
-            </blockquote>
-            <figcaption className="mt-3 text-center text-sm uppercase tracking-wide opacity-70">
-                Nghia Trinh
-            </figcaption>
-        </figure>
-    )
 }
 
 export default function NghiaTrinhProfilePost() {
@@ -139,7 +90,7 @@ export default function NghiaTrinhProfilePost() {
                             By Naomi Thomson · {post.dateLabel}
                         </p>
 
-                        <div className="mt-8 space-y-5 text-base leading-relaxed md:text-lg [&_blockquote]:border-l-4 [&_blockquote]:border-blue-500 [&_blockquote]:pl-5 [&_blockquote]:italic [&_h2]:pt-3 [&_h2]:text-left [&_h2]:text-2xl">
+                        <div className="mt-8 space-y-5 text-base leading-relaxed md:text-lg [&>blockquote]:border-l-4 [&>blockquote]:border-blue-500 [&>blockquote]:pl-5 [&>blockquote]:italic [&_h2]:pt-3 [&_h2]:text-left [&_h2]:text-2xl">
                             <p>
                                 Ask anyone around the neighborhood and
                                 you&apos;ll quickly learn Nghia does way more
@@ -272,7 +223,7 @@ export default function NghiaTrinhProfilePost() {
                                 refugee camp island.
                             </p>
 
-                            <PullQuote>
+                            <PullQuote attribution="Nghia Trinh">
                                 &quot;I remember standing in a holding cell, and
                                 a guy walked by eating a donut. He ate half of
                                 it and gave the other half to me. It tasted very
@@ -368,7 +319,7 @@ export default function NghiaTrinhProfilePost() {
                                 how much a reliable mechanic matters.
                             </p>
 
-                            <PullQuote>
+                            <PullQuote attribution="Nghia Trinh">
                                 &quot;When you come in, I know you need your
                                 car. That means if I stay here until midnight,
                                 or until the next morning, to get your car
@@ -483,7 +434,7 @@ export default function NghiaTrinhProfilePost() {
                                 small business, he said:
                             </p>
 
-                            <PullQuote>
+                            <PullQuote attribution="Nghia Trinh">
                                 &quot;Just do your best... no, go beyond.
                                 Don&apos;t just do your best. You can do your
                                 best and still fail people. Your best could
