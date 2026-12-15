@@ -1,3 +1,6 @@
+import ExternalLink from '@/components/blog/blog-external-link'
+import Photo from '@/components/blog/blog-photo'
+import { linkStyle } from '@/components/blog/blog-styles'
 import {
     CreditStackInfographic,
     DeadlineTimelineInfographic,
@@ -28,28 +31,6 @@ const articleSchema = {
         logo: { '@type': 'ImageObject', url: `${siteUrl}/PrimaryLogo.svg` },
     },
     mainEntityOfPage: url,
-}
-
-const linkStyle =
-    'underline decoration-blue-500 decoration-2 underline-offset-4 hover:opacity-80'
-
-function ExternalLink({
-    href,
-    children,
-}: {
-    href: string
-    children: React.ReactNode
-}) {
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkStyle}
-        >
-            {children}
-        </a>
-    )
 }
 
 export default function FederalSolarTaxCreditPost() {
@@ -229,21 +210,14 @@ export default function FederalSolarTaxCreditPost() {
                                 </li>
                             </ul>
 
-                            <figure className="py-4">
-                                <Image
-                                    src="/blog/nghias-auto-racking-rows.jpg"
-                                    alt="Rows of solar racking ready for panels on a flat commercial roof"
-                                    width={1600}
-                                    height={1200}
-                                    sizes="(min-width: 768px) 768px, 100vw"
-                                    className="h-auto w-full rounded-xl"
-                                />
-                                <figcaption className="mt-2 text-sm opacity-70">
-                                    Racking going up on a Great Lakes Solar
-                                    commercial project at Nghia&apos;s Auto in
-                                    Minneapolis.
-                                </figcaption>
-                            </figure>
+                            <Photo
+                                src="/blog/nghias-auto-racking-rows.jpg"
+                                alt="Rows of solar racking ready for panels on a flat commercial roof"
+                                width={1600}
+                                height={1200}
+                                className="py-4"
+                                caption="Racking going up on a Great Lakes Solar commercial project at Nghia's Auto in Minneapolis."
+                            />
 
                             <h2>Is the credit really going away?</h2>
                             <p>
