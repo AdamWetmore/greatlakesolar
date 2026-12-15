@@ -617,7 +617,7 @@ export default function SolarBatteriesBothPartiesPost() {
                                 {batteryJobs.map(({ icon: Icon, title, body }) => (
                                     <Card
                                         key={title}
-                                        className="flex-row items-start gap-4 px-5 py-5 md:px-6"
+                                        className="flex-row items-center gap-4 px-5 py-5 md:px-6"
                                     >
                                         <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted">
                                             <Icon
