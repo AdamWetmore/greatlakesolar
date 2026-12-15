@@ -92,7 +92,7 @@ function Photo({
 function PullQuote({ children }: { children: ReactNode }) {
     return (
         <figure className="my-4 border-y-2 border-blue-500 py-6">
-            <blockquote className="text-center font-sans text-2xl font-semibold leading-snug text-blue-600 md:text-3xl">
+            <blockquote className="text-center font-sans text-2xl font-semibold leading-snug text-foreground md:text-3xl">
                 {children}
             </blockquote>
         </figure>
