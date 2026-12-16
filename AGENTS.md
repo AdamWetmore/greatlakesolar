@@ -73,6 +73,19 @@ Keep this section updated as progress and planning continue
 
 In no particular order
 
+- Branch `claude/darrell-fixes-savings-review-f0473e` (PR #24): service
+  area "across the Midwest" becomes "across the Twin Cities, greater Minnesota
+  and western Wisconsin" in the hero, the default site description (also the
+  LocalBusiness JSON-LD) and the homepage Who We Serve line (Jacob approved
+  2026-11-14). The /resources FAQ keeps the shared Shadcn `Accordion` and adds
+  `forceMount`, so every answer is in the static HTML and matches the FAQPage
+  JSON-LD (closed answers were missing before). `AccordionContent` hides
+  force-mounted panels while closed; /refer is unchanged. CTA wording stays
+  "Request a free estimate" (Jacob 2026-11-14: hold off on renaming the offer).
+  The /contact intro now says we will get back "within 24 hours on business
+  days" (Jacob 2026-12-16); keep the HubSpot form's auto-reply email the same.
+  Pending Adam's review.
+
 - `chore/dependency-audit-updates`: capture npm audit dependency updates, including
   Next.js 16.5.2, Zod 4.6.7, and Shadcn CLI 4.24.1, and ignore Firebase's local cache.
   Lint and production static export pass. Pending Adam's preview and PR review.
