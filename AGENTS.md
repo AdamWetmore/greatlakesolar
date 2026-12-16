@@ -73,13 +73,14 @@ Keep this section updated as progress and planning continue
 
 In no particular order
 
-- Branch `claude/darrell-fixes-savings-review-f0473e` (draft PR #24): service
+- Branch `claude/darrell-fixes-savings-review-f0473e` (PR #24): service
   area "across the Midwest" becomes "across the Twin Cities, greater Minnesota
   and western Wisconsin" in the hero, the default site description (also the
   LocalBusiness JSON-LD) and the homepage Who We Serve line (Jacob approved
-  2026-11-14). The /resources FAQ now uses native `<details>` so every answer
-  is in the static HTML and matches the FAQPage JSON-LD (the Radix accordion
-  only rendered open answers). Same look, light and dark. CTA wording stays
+  2026-11-14). The /resources FAQ keeps the shared Shadcn `Accordion` and adds
+  `forceMount`, so every answer is in the static HTML and matches the FAQPage
+  JSON-LD (closed answers were missing before). `AccordionContent` hides
+  force-mounted panels while closed; /refer is unchanged. CTA wording stays
   "Request a free estimate" (Jacob 2026-11-14: hold off on renaming the offer).
   The /contact intro now promises a call "usually within the hour on business
   days", matching the HubSpot form's auto-reply email (Jacob 2026-11-14).
