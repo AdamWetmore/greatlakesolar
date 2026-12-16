@@ -12,10 +12,40 @@ The development url is https://greatlakesolar.vercel.app/
 
 ### UI Guidelines
 
-This project uses Tailwindcss and Shadcn for quick and easy style implementation
+This project uses Shadcn UI as its component standard and Tailwind CSS for layout and styling.
+Use the shared Shadcn components in `src/components/ui` before creating custom UI.
+Compose page sections from these components (for example, `Card` / `CardContent`,
+`Button`, and `Accordion`) and follow existing page patterns. Use Tailwind for
+spacing, responsive grids, and alignment; do not invent one-off section backgrounds,
+borders, shadows, or component styles when an existing Shadcn primitive fits.
+If a needed component is missing, prefer adding the corresponding Shadcn primitive
+using the repository's theme tokens. Custom components should compose those primitives;
+explain any necessary departure from this standard in the PR.
 Don't change brand colors or fonts
 Every update to css or html must maintain current mobile responsiveness
 Every update to css or html must maintain dark/light mode styling
+
+#### Theme and component standards
+
+- Use inherited foreground or `text-foreground` for headings, section introductions,
+  important supporting copy, and footer links on the page background. Reserve
+  `text-muted-foreground` for secondary text on surfaces where its contrast is verified.
+- Dark mode currently follows `prefers-color-scheme` for the page background and
+  foreground. The `.dark` class is not applied by the app; do not assume `dark:`
+  utilities or the full `.dark` palette activate with system dark mode. A future
+  theme unification should be a separate reviewed change, including light cards and forms.
+- Reuse `Card` / `CardContent` for grouped content and process steps. Keep their
+  paired `bg-card` / `text-card-foreground` colors. Avoid ad hoc translucent
+  section backgrounds or decorative borders where existing cards fit.
+- Use the shared `Button` for CTAs. A primary CTA directly on the navy page
+  background needs the header CTA's `border border-primary-foreground/30` treatment
+  so its boundary remains visible. Keep keyboard focus and hover states intact.
+- Use normal foreground for noninteractive headings; reserve navigation blue for
+  interactive emphasis. Photo captions can follow the blog's `text-sm opacity-70`
+  treatment, inheriting the surrounding foreground.
+- For UI changes, check both system light and dark mode at phone, tablet, and
+  desktop widths. Inspect text against its actual surface, including captions,
+  footer links, card copy, CTA boundaries, and HubSpot's intentionally light forms.
 
 ### Deployment
 
@@ -28,7 +58,8 @@ Do not alter "output: 'export'" in ./next.config.ts, if a requested task require
 The assessment dialog and the /newsletter page use the official HubSpot embed
 (shared `src/components/forms/hubspot-embed.tsx`). Configure
 `NEXT_PUBLIC_HUBSPOT_PORTAL_ID`, `NEXT_PUBLIC_HUBSPOT_FORM_ID` (assessment), and
-`NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID` (newsletter signup) in ignored
+`NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID` (newsletter signup), and
+`NEXT_PUBLIC_HUBSPOT_REFER_FORM_ID` (referrals) in ignored
 `.env.local` before building. Never commit their values. Production builds reject
 missing or malformed IDs; these NEXT_PUBLIC values are embedded in the browser bundle.
 Manage questions, validation, field styling, and the inline thank-you message in HubSpot.
@@ -54,6 +85,23 @@ In no particular order
   days", matching the HubSpot form's auto-reply email (Jacob 2026-11-14).
   Pending Adam's review.
 
+- `chore/dependency-audit-updates`: capture npm audit dependency updates, including
+  Next.js 16.5.2, Zod 4.6.7, and Shadcn CLI 4.24.1, and ignore Firebase's local cache.
+  Lint and production static export pass. Pending Adam's preview and PR review.
+
+- `fix/footer-social-brand-alignment`: center footer social artwork at 32px,
+  preserve logo proportions/registration marks, add clear space and explicit
+  system-theme assets, and keep the footer stacked through tablet widths.
+  Instagram uses official black/white glyph files rather than a custom tint.
+  Social links and social post cards use LinkedIn, Instagram, Facebook order.
+  Official sources and Instagram's login-gated verification limit are recorded
+  in `docs/social-brand-review.md`. Pending Adam's preview and PR review.
+
+- `fix/dark-mode-referral-styles`: restore readable homepage introduction and footer
+  text, align referral heading/details/caption and CTA with existing styles, and use
+  shared cards for referral steps. Reinforce theme/component standards above.
+  Pending Adam's preview and PR review before deployment.
+
 - PR #23 (`feat/nghia-profile-blog`): reuse the Loon Award shop portrait,
   Camden aerial, and ceremony image in the Nghia profile. Removed the three
   redundant assets, reducing the static export by 1,128,929 bytes (1.13 MB).
@@ -65,6 +113,14 @@ In no particular order
   color follows the theme foreground; the contact-card glyph stays navy on
   its light tile. Asset provenance is in `docs/instagram-asset.md`.
   Pending Adam's preview review.
+
+- PR #22: referral contact card now uses theme colors. Referral form and portal
+  IDs come only from environment configuration; production builds require a valid
+  `NEXT_PUBLIC_HUBSPOT_REFER_FORM_ID`. The referral form uses HubSpot's older
+  v2.js embed; assessment/newsletter use the shared newer frame embed.
+  Configure the referral ID in local and preview build environments before release.
+  Rebased onto main to include Instagram. The shared contact card links to
+  /refer with Lucide's Gift icon on Home, Resources, and Contact.
 
 - PR #18 (`fix/hero-cta`): Jacob approved matching the header and default
   assessment CTA wording to "Request a free estimate". Both open the existing
