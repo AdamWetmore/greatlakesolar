@@ -12,8 +12,8 @@ export default function BlogPostCard({ post }: { post: BlogPost }) {
             <Card className="h-full overflow-hidden pt-0 transition-shadow group-hover:shadow-lg">
                 <div className="relative aspect-[16/9] w-full">
                     <Image
-                        src={post.image}
-                        alt={post.imageAlt}
+                        src={post.thumbnail ?? post.image}
+                        alt={post.thumbnailAlt ?? post.imageAlt}
                         fill
                         sizes="(min-width: 768px) 50vw, 100vw"
                         className="object-cover"
