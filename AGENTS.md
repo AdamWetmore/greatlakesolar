@@ -82,8 +82,8 @@ In no particular order
   JSON-LD (closed answers were missing before). `AccordionContent` hides
   force-mounted panels while closed; /refer is unchanged. CTA wording stays
   "Request a free estimate" (Jacob 2026-11-14: hold off on renaming the offer).
-  The /contact intro now promises a call "usually within the hour on business
-  days", matching the HubSpot form's auto-reply email (Jacob 2026-11-14).
+  The /contact intro now says we will get back "within 24 hours on business
+  days" (Jacob 2026-12-16); keep the HubSpot form's auto-reply email the same.
   Pending Adam's review.
 
 - `chore/dependency-audit-updates`: capture npm audit dependency updates, including
