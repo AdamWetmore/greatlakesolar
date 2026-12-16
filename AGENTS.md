@@ -73,6 +73,10 @@ Keep this section updated as progress and planning continue
 
 In no particular order
 
+- `chore/dependency-audit-updates`: capture npm audit dependency updates, including
+  Next.js 16.5.2, Zod 4.6.7, and Shadcn CLI 4.24.1, and ignore Firebase's local cache.
+  Lint and production static export pass. Pending Adam's preview and PR review.
+
 - `fix/footer-social-brand-alignment`: center footer social artwork at 32px,
   preserve logo proportions/registration marks, add clear space and explicit
   system-theme assets, and keep the footer stacked through tablet widths.
