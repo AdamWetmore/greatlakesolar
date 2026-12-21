@@ -7,6 +7,8 @@ import {
     AccordionTrigger,
 } from '../ui/accordion'
 
+// forceMount keeps every answer in the static HTML, closed or open, so search
+// engines and AI answer engines read the same text as the page's FAQPage JSON-LD.
 export default function FAQSection({ faqs }: { faqs: FAQ[] }) {
     // Group FAQs by category
     const groupedFAQs = faqs.reduce(
@@ -33,7 +35,10 @@ export default function FAQSection({ faqs }: { faqs: FAQ[] }) {
                             value={`category-${categoryIndex}`}
                         >
                             <AccordionTrigger>{category}</AccordionTrigger>
-                            <AccordionContent className="border-l pl-3">
+                            <AccordionContent
+                                forceMount
+                                className="border-l pl-3"
+                            >
                                 <Accordion
                                     type="multiple"
                                     defaultValue={
@@ -50,7 +55,7 @@ export default function FAQSection({ faqs }: { faqs: FAQ[] }) {
                                             <AccordionTrigger>
                                                 {faq.question}
                                             </AccordionTrigger>
-                                            <AccordionContent>
+                                            <AccordionContent forceMount>
                                                 {faq.answer}
                                                 {faq.link && (
                                                     <>

@@ -12,8 +12,8 @@ export default function Contact() {
             <div className="mx-auto max-w-2xl space-y-3 text-center">
                 <h1>Get your free solar assessment</h1>
                 <p>
-                    Tell us a little about your home or building and Jacob will
-                    reach out, usually the same business day. Prefer to talk
+                    Tell us a little about your home or building and we will get
+                    back to you within 24 hours on business days. Prefer to talk
                     now? Call{' '}
                     <a
                         href={PHONE_HREF}
