@@ -109,9 +109,6 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     },
 }
 
-// New pages kept out of search results for now. Remove a path here when it's ready.
-const hiddenFromSearch = ['/owners-table', '/resources/events']
-
 export default function App({ Component, pageProps }: AppProps) {
     const { pathname } = useRouter()
     const post =
@@ -135,7 +132,7 @@ export default function App({ Component, pageProps }: AppProps) {
             <Head>
                 <title>{metadata.title}</title>
                 <meta name="description" content={metadata.description} />
-                {isIndexable && !hiddenFromSearch.includes(pathname) ? (
+                {isIndexable ? (
                     <link rel="canonical" key="canonical" href={canonicalUrl} />
                 ) : (
                     <meta name="robots" content="noindex" key="robots" />

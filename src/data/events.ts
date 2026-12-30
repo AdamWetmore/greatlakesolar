@@ -5,7 +5,13 @@
 export const ownersTable = {
     place: 'Mojo Coffee Gallery, 2205 California St NE, Minneapolis',
     time: '7:30 to 9:00 AM',
-    dates: ['2027-02-18', '2027-03-18', '2027-04-15', '2027-05-20'],
+    dates: [
+        '2027-01-21',
+        '2027-02-18',
+        '2027-03-18',
+        '2027-04-15',
+        '2027-05-20',
+    ],
 }
 
 export type Group = {
