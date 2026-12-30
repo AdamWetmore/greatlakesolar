@@ -1,3 +1,4 @@
+import BrandStrip from '@/components/brand-strip'
 import ContactCard from '@/components/contact-card'
 import HeroCard from '@/components/hero-card'
 import NewsletterBand from '@/components/newsletter-band'
@@ -152,6 +153,11 @@ export default function Home() {
             <section className="pt-10">
                 <Container>
                     <NewsletterBand />
+                </Container>
+            </section>
+            <section id="brands" className="scroll-mt-36 pt-10">
+                <Container>
+                    <BrandStrip />
                 </Container>
             </section>
             <section className="py-10">

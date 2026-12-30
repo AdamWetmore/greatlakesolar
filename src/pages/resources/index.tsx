@@ -84,7 +84,7 @@ export default function Resources() {
                                         Custom System Design
                                     </h4>
                                     <p>
-                                        We engineer a solar system sized
+                                        We design a solar system sized
                                         specifically for your home or business,
                                         maximizing your savings without
                                         overbuilding.
@@ -121,8 +121,8 @@ export default function Resources() {
                                     <p>
                                         After your system is live, we monitor
                                         its performance and are here when you
-                                        need us. We stand behind every system we
-                                        install.
+                                        need us. We stand behind the work with a
+                                        10-year workmanship warranty.
                                     </p>
                                 </li>
                             </ol>
