@@ -112,6 +112,19 @@ In no particular order
   (about 1600 px, under 500 KB) before adding them. Live homepage Lighthouse
   mobile 2026-11-14: Performance 70, LCP 19.4 s. Pending Adam's review.
 
+- Branch `feat/equipment-page`: a slow scrolling strip of equipment brand logos
+  on Home, below the newsletter (`src/components/brand-strip.tsx`,
+  `animate-marquee` in `globals.css`). Shadcn has no matching primitive, so the
+  strip is a small custom component; it pauses on hover and with a button, and
+  shows a still set when the device asks for less motion. The list lives in
+  `src/data/brands.ts` and the files in `public/brands`, taken from each
+  maker's own website or datasheet. Resources gets two new questions (who does
+  the work, equipment brands) and new battery brand answers; the brand answers
+  link to `/#brands`. All battery questions now sit under Battery Storage in
+  the FAQ, so Commercial Solar and Residential Solar are solar only. Resources
+  also says we "design" systems and names the 10-year workmanship warranty.
+  Pending Adam's review.
+
 - PR #23 (`feat/nghia-profile-blog`): reuse the Loon Award shop portrait,
   Camden aerial, and ceremony image in the Nghia profile. Removed the three
   redundant assets, reducing the static export by 1,128,929 bytes (1.13 MB).

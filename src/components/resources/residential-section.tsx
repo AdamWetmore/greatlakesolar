@@ -22,8 +22,9 @@ export default function ResidentialSection() {
                     throughout the year.
                 </p>
                 <p className="mx-auto max-w-4xl">
-                    Find homeowner-specific answers about payback, battery
-                    runtime, and equipment in the Residential Solar FAQ below.
+                    Find homeowner answers about payback under Residential Solar
+                    in the FAQ below, and about battery runtime and brands under
+                    Battery Storage.
                 </p>
             </Container>
         </section>

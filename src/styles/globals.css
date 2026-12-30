@@ -83,6 +83,18 @@
     --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* Slow sideways scroll for the brand strip: the track holds two equal sets, so
+   moving it half its width loops with no jump. */
+@theme {
+    --animate-marquee: marquee 55s linear infinite;
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --background: #243f6c;
