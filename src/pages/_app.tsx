@@ -72,6 +72,16 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
         description:
             'Articles from Great Lakes Solar on solar and battery incentives, tax credits and planning a solar project in Minnesota and the Midwest.',
     },
+    '/owners-table': {
+        title: "The Owners' Table: Small Business Owners Group | Great Lakes Solar",
+        description:
+            'A community of Twin Cities small business owners who get coffee together once a month to talk, ask questions and learn from each other.',
+    },
+    '/resources/events': {
+        title: 'Events | Great Lakes Solar',
+        description:
+            'Monthly meetups and get-togethers hosted by Great Lakes Solar in the Twin Cities.',
+    },
     '/contact': {
         title: 'Contact a Twin Cities Solar Expert | Great Lakes Solar',
         description:
@@ -99,6 +109,9 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     },
 }
 
+// New pages kept out of search results for now. Remove a path here when it's ready.
+const hiddenFromSearch = ['/owners-table', '/resources/events']
+
 export default function App({ Component, pageProps }: AppProps) {
     const { pathname } = useRouter()
     const post =
@@ -122,7 +135,7 @@ export default function App({ Component, pageProps }: AppProps) {
             <Head>
                 <title>{metadata.title}</title>
                 <meta name="description" content={metadata.description} />
-                {isIndexable ? (
+                {isIndexable && !hiddenFromSearch.includes(pathname) ? (
                     <link rel="canonical" key="canonical" href={canonicalUrl} />
                 ) : (
                     <meta name="robots" content="noindex" key="robots" />
