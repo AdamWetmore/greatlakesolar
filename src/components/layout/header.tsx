@@ -17,10 +17,11 @@ export default function Header() {
     const pathname = usePathname()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    const navLinkStyle = (path: string) =>
+    const navLinkStyle = (path: string, active = pathname === path) =>
         `px-3 py-2 text-sm md:text-base transition-colors ${
-            pathname === path ? 'text-blue-600' : 'hover:text-blue-600'
+            active ? 'text-blue-600' : 'hover:text-blue-600'
         }`
+    const projectsActive = pathname?.startsWith('/projects') ?? false
     const resourcesActive =
         (pathname?.startsWith('/resources') ?? false) ||
         pathname === '/newsletter' ||
@@ -53,11 +54,17 @@ export default function Header() {
                 </Link>
                 <div className="hidden lg:block">
                     <nav>
-                        <Link href="/" className={navLinkStyle('/')}>
-                            Home
-                        </Link>
                         <Link href="/about" className={navLinkStyle('/about')}>
                             About
+                        </Link>
+                        <Link
+                            href="/projects"
+                            className={navLinkStyle(
+                                '/projects',
+                                projectsActive
+                            )}
+                        >
+                            Projects
                         </Link>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -74,26 +81,18 @@ export default function Header() {
                                 className="bg-background text-foreground z-70 min-w-40"
                             >
                                 <DropdownMenuItem asChild>
-                                    <Link href="/resources">All</Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
                                     <Link href="/resources/blog">Blog</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link href="/newsletter">Newsletter</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
+                                    <Link href="/resources">
+                                        How It Works & FAQ
+                                    </Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
                                     <Link href="/refer">Refer a Friend</Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/resources#commercial">
-                                        Commercial
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/resources#residential">
-                                        Residential
-                                    </Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -134,18 +133,21 @@ export default function Header() {
                 <div className="border-border mt-3 border-t pt-3 lg:hidden">
                     <nav className="flex flex-col gap-2">
                         <Link
-                            href="/"
-                            className={navLinkStyle('/')}
-                            onClick={() => setIsMenuOpen(false)}
-                        >
-                            Home
-                        </Link>
-                        <Link
                             href="/about"
                             className={navLinkStyle('/about')}
                             onClick={() => setIsMenuOpen(false)}
                         >
                             About
+                        </Link>
+                        <Link
+                            href="/projects"
+                            className={navLinkStyle(
+                                '/projects',
+                                projectsActive
+                            )}
+                            onClick={() => setIsMenuOpen(false)}
+                        >
+                            Projects
                         </Link>
                         <div
                             role="group"
@@ -155,13 +157,6 @@ export default function Header() {
                             <span className="px-3 py-2 text-sm font-semibold">
                                 Resources
                             </span>
-                            <Link
-                                href="/resources"
-                                className={`${navLinkStyle('/resources')} ml-3`}
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                All
-                            </Link>
                             <Link
                                 href="/resources/blog"
                                 className={`${navLinkStyle('/resources/blog')} ml-3`}
@@ -177,25 +172,18 @@ export default function Header() {
                                 Newsletter
                             </Link>
                             <Link
+                                href="/resources"
+                                className={`${navLinkStyle('/resources')} ml-3`}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                How It Works & FAQ
+                            </Link>
+                            <Link
                                 href="/refer"
                                 className={`${navLinkStyle('/refer')} ml-3`}
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 Refer a Friend
-                            </Link>
-                            <Link
-                                href="/resources#commercial"
-                                className={`${navLinkStyle('/resources')} ml-3`}
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                Commercial
-                            </Link>
-                            <Link
-                                href="/resources#residential"
-                                className={`${navLinkStyle('/resources')} ml-3`}
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                Residential
                             </Link>
                         </div>
                         <Link
