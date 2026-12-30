@@ -73,6 +73,19 @@ Keep this section updated as progress and planning continue
 
 In no particular order
 
+- Branch `feat/nghia-project-page`: `/projects` replaces its placeholder with a
+  list of finished jobs from `src/data/projects.ts`, plus a project page
+  at `/projects/nghias-auto`. Both are indexable and in the sitemap and llms.txt.
+  Adds the Shadcn `Table` primitive. The Home LinkedIn card becomes a Project
+  card that links to the new page, and both Nghia blog posts link to it.
+  For each new job, add a page, a `projects.ts` entry, metadata and sitemap/llms lines.
+  The header becomes About, Projects, Resources (Blog, Newsletter, How It Works & FAQ,
+  Refer a Friend) and Contact. Home leaves the menu because the logo links there.
+  Commercial and Residential stay on `/resources` and in the footer. Projects is a
+  plain link, so it is in the static HTML of every page; dropdown links only render
+  after a click.
+  Pending Adam's review.
+
 - Branch `claude/darrell-fixes-savings-review-f0473e` (PR #24): service
   area "across the Midwest" becomes "across the Twin Cities, greater Minnesota
   and western Wisconsin" in the hero, the default site description (also the
@@ -153,7 +166,7 @@ In no particular order
   fallback link. Before release, verify mobile/dark-mode presentation and confirm a
   real submission arrives in HubSpot (including the new referral question).
 
-1. Merged in PR #8: page-specific titles and descriptions targeting commercial rooftop solar in Minnesota and the Twin Cities, canonical URLs, and a public sitemap. Google ignores meta keywords, so no keywords tag is used. Keep public/sitemap.xml in sync with indexable routes in src/pages/_app.tsx; projects remains noindex until its placeholder content is replaced.
+1. Merged in PR #8: page-specific titles and descriptions targeting commercial rooftop solar in Minnesota and the Twin Cities, canonical URLs, and a public sitemap. Google ignores meta keywords, so no keywords tag is used. Keep public/sitemap.xml in sync with indexable routes in src/pages/_app.tsx.
 2. Merged in PR #9 (Adam reviewed the preview deployment): replace legacy layout/objectFit props on home, about, and resources hero images with fill and sizes="100vw"; retain existing object-cover styling and responsive containers.
 3. Implemented on logo-typography (PR #10 pending review): uppercase header wordmark; experimenting at Adam's request with G/L/S at 1rem (16px default) and remaining letters at 0.875rem (14px default). Preserve the existing font, colors, responsive navigation, and accessible home-link label.
 4. Move "The GLS Difference" section to the hero section with the hero card, update styling to cohere with the background change

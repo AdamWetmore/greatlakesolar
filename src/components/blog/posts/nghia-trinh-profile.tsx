@@ -137,6 +137,15 @@ export default function NghiaTrinhProfilePost() {
                                 height={1080}
                                 caption="Nghia's Auto Service with its finished solar array."
                             />
+                            <p>
+                                <Link
+                                    href="/projects/nghias-auto"
+                                    className={linkStyle}
+                                >
+                                    See the Nghia&apos;s Auto solar project
+                                </Link>
+                                : system size, timeline and photos.
+                            </p>
 
                             <p>
                                 In a single afternoon, as customers called and
