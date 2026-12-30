@@ -161,6 +161,15 @@ export default function LoonAward2026Post() {
                                 height={640}
                                 caption="The new solar array on Nghia's Auto Service."
                             />
+                            <p>
+                                <Link
+                                    href="/projects/nghias-auto"
+                                    className={linkStyle}
+                                >
+                                    See the Nghia&apos;s Auto solar project
+                                </Link>
+                                : system size, timeline and photos.
+                            </p>
 
                             <h2>Presenting the Award</h2>
                             <p>

@@ -1,5 +1,5 @@
 // Hand-picked posts shown on the homepage ("Latest from Great Lakes Solar").
-// Four fixed slots: one Instagram, one Facebook, one LinkedIn, one blog post.
+// Four fixed slots: one project page, one Instagram, one Facebook, one blog post.
 // To swap a post, edit only that slot below. The label and link text are set
 // automatically from the slot. Images live in /public; reuse blog photos where
 // possible (no EXIF/GPS). Use the exact post URL when you have it, otherwise
@@ -20,14 +20,14 @@ type SlotContent = {
 }
 
 export type SocialPost = SlotContent & {
-    platform: 'Instagram' | 'Facebook' | 'LinkedIn' | 'Blog'
+    platform: 'Project' | 'Instagram' | 'Facebook' | 'Blog'
     cta: string
 }
 
 const SLOTS: {
+    project: SlotContent
     instagram: SlotContent
     facebook: SlotContent
-    linkedin: SlotContent
     blog: SlotContent
 } = {
     instagram: {
@@ -45,12 +45,12 @@ const SLOTS: {
             "Guests gathered at Nghia's Auto for the Loon Award celebration",
         href: SOCIAL_LINKS.facebook,
     },
-    linkedin: {
-        title: "Solar goes up at Nghia's Auto",
-        blurb: 'Kicking off 43 panels on a North Minneapolis auto shop that has served the neighborhood for 20+ years.',
+    project: {
+        title: "Solar is running at Nghia's Auto",
+        blurb: '43 panels are now making power on a North Minneapolis auto shop that has served the neighborhood for 20+ years.',
         image: '/blog/loon-award/nghias-auto-drone-header.jpg',
         imageAlt: "Drone view of solar panels on Nghia's Automotive Services",
-        href: SOCIAL_LINKS.linkedin,
+        href: '/projects/nghias-auto',
     },
     blog: {
         title: 'The federal solar tax credit, answered',
@@ -62,7 +62,7 @@ const SLOTS: {
 }
 
 export const SOCIAL_POSTS: SocialPost[] = [
-    { ...SLOTS.linkedin, platform: 'LinkedIn', cta: 'See it on LinkedIn' },
+    { ...SLOTS.project, platform: 'Project', cta: 'See the project' },
     { ...SLOTS.instagram, platform: 'Instagram', cta: 'See it on Instagram' },
     { ...SLOTS.facebook, platform: 'Facebook', cta: 'See it on Facebook' },
     { ...SLOTS.blog, platform: 'Blog', cta: 'Read the post' },

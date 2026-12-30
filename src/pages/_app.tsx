@@ -88,9 +88,14 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
             'Know someone who should go solar? Introduce them to Great Lakes Solar. They get $500 off their project, and you get $500 as a thank-you.',
     },
     '/projects': {
-        title: 'Solar Projects | Great Lakes Solar',
+        title: 'Minnesota Solar Projects | Great Lakes Solar',
         description:
-            'The Great Lakes Solar project portfolio is under development.',
+            'See finished solar work by Great Lakes Solar, a Minnesota solar developer: system size, yearly output, the timeline and the people who built it.',
+    },
+    '/projects/nghias-auto': {
+        title: 'Commercial Solar for a Minneapolis Auto Shop | Great Lakes Solar',
+        description:
+            'Commercial solar for a small business: 43 panels, 18.92 kW, on a North Minneapolis auto repair shop with a tight roof weight limit. See the timeline and photos.',
     },
     '/sign': {
         title: 'Solar Interest Survey | Great Lakes Solar',
@@ -112,8 +117,7 @@ export default function App({ Component, pageProps }: AppProps) {
           }
         : (pageMetadata[pathname] ?? { title, description })
     const isIndexable =
-        Boolean(post) ||
-        (pathname in pageMetadata && !['/projects', '/sign'].includes(pathname))
+        Boolean(post) || (pathname in pageMetadata && pathname !== '/sign')
     const canonicalPath = post ? '/resources/blog/' + post.slug : pathname
     const canonicalUrl = `${siteUrl}${canonicalPath}`
 
