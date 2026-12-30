@@ -24,6 +24,7 @@ export default function Header() {
     const resourcesActive =
         (pathname?.startsWith('/resources') ?? false) ||
         pathname === '/newsletter' ||
+        pathname === '/owners-table' ||
         pathname === '/refer'
 
     return (
@@ -78,6 +79,9 @@ export default function Header() {
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link href="/resources/blog">Blog</Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
+                                    <Link href="/resources/events">Events</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link href="/newsletter">Newsletter</Link>
@@ -168,6 +172,13 @@ export default function Header() {
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 Blog
+                            </Link>
+                            <Link
+                                href="/resources/events"
+                                className={`${navLinkStyle('/resources/events')} ml-3`}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                Events
                             </Link>
                             <Link
                                 href="/newsletter"

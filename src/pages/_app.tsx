@@ -72,6 +72,16 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
         description:
             'Articles from Great Lakes Solar on solar and battery incentives, tax credits and planning a solar project in Minnesota and the Midwest.',
     },
+    '/owners-table': {
+        title: "The Owners' Table: Small Business Owners Group | Great Lakes Solar",
+        description:
+            'A community of Twin Cities small business owners who get coffee together once a month to talk, ask questions and learn from each other.',
+    },
+    '/resources/events': {
+        title: 'Events | Great Lakes Solar',
+        description:
+            'Monthly meetups and get-togethers hosted by Great Lakes Solar in the Twin Cities.',
+    },
     '/contact': {
         title: 'Contact a Twin Cities Solar Expert | Great Lakes Solar',
         description:
